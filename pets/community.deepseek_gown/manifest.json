@@ -1,0 +1,61 @@
+{
+  "id": "community.deepseek_gown",
+  "name": "DeepSeek Black Gown",
+  "version": "1.0.0",
+  "author": "Luros Community",
+  "description": "Painterly full-proportion deep-sea whale lady in black lace evening gown with true frame-by-frame 12-state animations.",
+  "frameWidth": 160,
+  "frameHeight": 160,
+  "fps": 6,
+  "filter": "linear",
+  "states": {
+    "idle": {
+      "sheet": "idle.png",
+      "frames": 5
+    },
+    "thinking": {
+      "sheet": "thinking.png",
+      "frames": 5
+    },
+    "happy": {
+      "sheet": "happy.png",
+      "frames": 4
+    },
+    "typing": {
+      "sheet": "typing.png",
+      "frames": 4
+    },
+    "tool_use": {
+      "sheet": "tool_use.png",
+      "frames": 4
+    },
+    "waiting_tool": {
+      "sheet": "waiting_tool.png",
+      "frames": 4
+    },
+    "sad": {
+      "sheet": "sad.png",
+      "frames": 4
+    },
+    "sleeping": {
+      "sheet": "sleeping.png",
+      "frames": 4
+    },
+    "needs_input": {
+      "sheet": "needs_input.png",
+      "frames": 4
+    },
+    "retrying": {
+      "sheet": "retrying.png",
+      "frames": 4
+    },
+    "peek_right": {
+      "sheet": "peek_right.png",
+      "frames": 4
+    },
+    "peek_left": {
+      "sheet": "peek_left.png",
+      "frames": 4
+    }
+  }
+}
