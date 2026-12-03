@@ -30,6 +30,21 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,62}[a-z0-9]$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 ALLOWED_FILTERS = {"nearest", "linear"}
 ALLOWED_FILENAMES = {"manifest.json", "preview.png", "LICENSE", "README.md"}
+SUPPORTED_LANGUAGES = {
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "ja",
+    "ko",
+    "pt-BR",
+    "ru",
+    "vi",
+    "zh-Hans",
+    "zh-Hant",
+}
 
 MAX_IMAGE_BYTES = 2 * 1024 * 1024
 MAX_PACK_BYTES = 10 * 1024 * 1024
@@ -95,6 +110,22 @@ def validate_pet(pet_dir: Path) -> tuple[list[str], dict]:
     desc = manifest.get("description")
     if not isinstance(desc, str) or not desc.strip():
         errors.append(f"{pet_id}: manifest.description must be a non-empty string")
+
+    for loc_field, max_len in [("localizedNames", 80), ("localizedDescriptions", 320)]:
+        loc_map = manifest.get(loc_field)
+        if loc_map is not None:
+            if not isinstance(loc_map, dict):
+                errors.append(f"{pet_id}: manifest.{loc_field} must be a JSON object")
+            else:
+                for lang, val in loc_map.items():
+                    if lang not in SUPPORTED_LANGUAGES:
+                        errors.append(
+                            f"{pet_id}: manifest.{loc_field} has unsupported language key {lang!r}"
+                        )
+                    if not isinstance(val, str) or not val.strip() or len(val.strip()) > max_len:
+                        errors.append(
+                            f"{pet_id}: manifest.{loc_field}[{lang!r}] must be a non-empty string <= {max_len} chars"
+                        )
 
     filt = manifest.get("filter")
     if filt is not None and filt not in ALLOWED_FILTERS:

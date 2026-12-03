@@ -37,10 +37,12 @@ Decoded in Luros by `PetPackManifest` (`Luros/PetHUD/PetPackStore.swift`) and `L
 | Field | Type | Required | Notes |
 | --- | --- | :---: | --- |
 | `id` | string | Yes | Must exactly equal folder name under `pets/`. `builtin.*` only for the 4 official built-ins. |
-| `name` | string | Yes | Human-readable display name shown in Settings ▸ Desktop Pet. |
+| `name` | string | Yes | Default English display name shown in Settings ▸ Desktop Pet (fallback when `localizedNames` has no match). |
+| `localizedNames` | object | No | Optional BCP-47 map of display names (`en`, `ar`, `de`, `es`, `fr`, `it`, `ja`, `ko`, `pt-BR`, `ru`, `vi`, `zh-Hans`, `zh-Hant`). |
 | `version` | string | Yes | Semver `MAJOR.MINOR.PATCH`. Luros shows `Update available` whenever catalog `version != installed version`. |
 | `author` | string | Yes | Creator name or handle. |
-| `description` | string | Yes | Short summary surfaced in `index.json` and the README gallery. |
+| `description` | string | Yes | Default English summary surfaced in `index.json` and the README gallery. |
+| `localizedDescriptions` | object | No | Optional BCP-47 map of localized summaries using the same 13 language keys. |
 | `frameWidth` | int | No | Default cell width (`8..512`, defaults to `imgHeight` in client if omitted). |
 | `frameHeight` | int | No | Default cell height (`8..512`, defaults to `imgHeight` if omitted). |
 | `fps` | number | No | Base playback FPS (`1..30`, defaults to user slider FPS in Luros). |

@@ -1,61 +1,91 @@
 {
-  "author" : "Luros",
-  "description" : "Luros official Tabby Cat desktop pet (32x32 pixel art, 12 states).",
-  "filter" : "nearest",
-  "fps" : 8,
-  "frameHeight" : 32,
-  "frameWidth" : 32,
-  "id" : "builtin.cat",
-  "name" : "Tabby Cat",
-  "states" : {
-    "happy" : {
-      "frames" : 6,
-      "sheet" : "happy.png"
-    },
-    "idle" : {
-      "frames" : 8,
-      "sheet" : "idle.png"
-    },
-    "needs_input" : {
-      "frames" : 6,
-      "sheet" : "needs_input.png"
-    },
-    "peek_left" : {
-      "frames" : 6,
-      "sheet" : "peek_left.png"
-    },
-    "peek_right" : {
-      "frames" : 6,
-      "sheet" : "peek_right.png"
-    },
-    "retrying" : {
-      "frames" : 6,
-      "sheet" : "retrying.png"
-    },
-    "sad" : {
-      "frames" : 6,
-      "sheet" : "sad.png"
-    },
-    "sleeping" : {
-      "frames" : 6,
-      "sheet" : "sleeping.png"
-    },
-    "thinking" : {
-      "frames" : 6,
-      "sheet" : "thinking.png"
-    },
-    "tool_use" : {
-      "frames" : 6,
-      "sheet" : "tool_use.png"
-    },
-    "typing" : {
-      "frames" : 4,
-      "sheet" : "typing.png"
-    },
-    "waiting_tool" : {
-      "frames" : 6,
-      "sheet" : "waiting_tool.png"
-    }
+  "id": "builtin.cat",
+  "name": "Tabby Cat",
+  "localizedNames": {
+    "ar": "قط مخطط",
+    "de": "Getigerte Katze",
+    "en": "Tabby Cat",
+    "es": "Gato atigrado",
+    "fr": "Chat tigré",
+    "it": "Gatto soriano",
+    "ja": "トラ猫",
+    "ko": "치즈 태비",
+    "pt-BR": "Gato malhado",
+    "ru": "Рыжий кот",
+    "vi": "Mèo mướp",
+    "zh-Hans": "橘猫",
+    "zh-Hant": "橘貓"
   },
-  "version" : "1.0.0"
+  "version": "1.0.0",
+  "author": "Luros",
+  "description": "Luros official Tabby Cat desktop pet (32x32 pixel art, 12 states).",
+  "localizedDescriptions": {
+    "ar": "حيوان سطح المكتب الرسمي من Luros: قط مخطط بفن البكسل (32×32، 12 حالة).",
+    "de": "Offizielles Luros-Desktop-Haustier: getigerte Pixel-Katze (32×32, 12 Zustände).",
+    "en": "Luros official Tabby Cat desktop pet (32x32 pixel art, 12 states).",
+    "es": "Mascota oficial de Luros: gato atigrado pixel art (32×32, 12 estados).",
+    "fr": "Compagnon officiel Luros : chat tigré en pixel art (32×32, 12 états).",
+    "it": "Pet ufficiale di Luros: gatto soriano pixel art (32×32, 12 stati).",
+    "ja": "Luros 公式トラ猫デスクトップペット（32×32 ピクセルアート・12状態）。",
+    "ko": "Luros 공식 치즈 태비 고양이 데스크톱 펫 (32×32 픽셀 아트, 12가지 상태).",
+    "pt-BR": "Pet oficial do Luros: gato malhado em pixel art (32×32, 12 estados).",
+    "ru": "Официальный питомец Luros: рыжий пиксельный кот (32×32, 12 состояний).",
+    "vi": "Thú cưng chính thức của Luros: mèo mướp pixel (32×32, 12 trạng thái).",
+    "zh-Hans": "Luros 官方橘猫桌面宠物（32×32 像素艺术，12 种状态）。",
+    "zh-Hant": "Luros 官方橘貓桌面寵物（32×32 像素藝術，12 種狀態）。"
+  },
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "fps": 8,
+  "filter": "nearest",
+  "states": {
+    "happy": {
+      "frames": 6,
+      "sheet": "happy.png"
+    },
+    "idle": {
+      "frames": 8,
+      "sheet": "idle.png"
+    },
+    "needs_input": {
+      "frames": 6,
+      "sheet": "needs_input.png"
+    },
+    "peek_left": {
+      "frames": 6,
+      "sheet": "peek_left.png"
+    },
+    "peek_right": {
+      "frames": 6,
+      "sheet": "peek_right.png"
+    },
+    "retrying": {
+      "frames": 6,
+      "sheet": "retrying.png"
+    },
+    "sad": {
+      "frames": 6,
+      "sheet": "sad.png"
+    },
+    "sleeping": {
+      "frames": 6,
+      "sheet": "sleeping.png"
+    },
+    "thinking": {
+      "frames": 6,
+      "sheet": "thinking.png"
+    },
+    "tool_use": {
+      "frames": 6,
+      "sheet": "tool_use.png"
+    },
+    "typing": {
+      "frames": 4,
+      "sheet": "typing.png"
+    },
+    "waiting_tool": {
+      "frames": 6,
+      "sheet": "waiting_tool.png"
+    }
+  }
 }

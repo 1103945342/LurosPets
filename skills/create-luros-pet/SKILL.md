@@ -102,6 +102,8 @@ Ensure consistent baseline alignment across frames (feet/shadow aligned on the s
 
 Update `preview.png` (e.g. `128x128` nearest-scaled frame `0` of `idle.png`) so LurosPets's README gallery and Luros's store UI show the latest artwork.
 
+For best localization in Luros (which supports 13 UI languages: `en`, `ar`, `de`, `es`, `fr`, `it`, `ja`, `ko`, `pt-BR`, `ru`, `vi`, `zh-Hans`, `zh-Hant`), populate `localizedNames` and `localizedDescriptions` in `manifest.json` alongside the English `name` and `description` fallbacks.
+
 ### Step 3: Inspect the Contact Sheet
 
 ```bash

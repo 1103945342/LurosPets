@@ -87,9 +87,15 @@ def main() -> int:
     manifest = {
         "id": args.id,
         "name": args.name,
+        "localizedNames": {
+            "en": args.name,
+        },
         "version": "1.0.0",
         "author": args.author,
         "description": args.description,
+        "localizedDescriptions": {
+            "en": args.description,
+        },
         "frameWidth": args.size,
         "frameHeight": args.size,
         "fps": args.fps,

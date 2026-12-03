@@ -39,12 +39,24 @@ def collect_pets(repo_root: Path) -> list[dict]:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         pet_id = manifest["id"]
         preview_file = pet_dir / "preview.png"
+        localized_names = manifest.get("localizedNames")
+        localized_descs = manifest.get("localizedDescriptions")
         entry: dict[str, object] = {
             "id": pet_id,
             "name": manifest["name"],
+            "localizedNames": (
+                {k: localized_names[k] for k in sorted(localized_names)}
+                if isinstance(localized_names, dict) and localized_names
+                else None
+            ),
             "version": manifest["version"],
             "author": manifest.get("author"),
             "description": manifest.get("description"),
+            "localizedDescriptions": (
+                {k: localized_descs[k] for k in sorted(localized_descs)}
+                if isinstance(localized_descs, dict) and localized_descs
+                else None
+            ),
             "manifestPath": f"pets/{pet_id}/manifest.json",
             "previewPath": f"pets/{pet_id}/preview.png" if preview_file.is_file() else None,
         }
