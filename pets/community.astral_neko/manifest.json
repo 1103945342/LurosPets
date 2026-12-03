@@ -1,0 +1,61 @@
+{
+  "id": "community.astral_neko",
+  "name": "Astral Neko",
+  "version": "1.0.0",
+  "author": "Luros Community",
+  "description": "Chibi anime starry cat-girl with pastel blue-to-pink wavy hair, heterochromia eyes, and 12 animated states.",
+  "frameWidth": 160,
+  "frameHeight": 160,
+  "fps": 8,
+  "filter": "linear",
+  "states": {
+    "idle": {
+      "sheet": "idle.png",
+      "frames": 8
+    },
+    "thinking": {
+      "sheet": "thinking.png",
+      "frames": 6
+    },
+    "typing": {
+      "sheet": "typing.png",
+      "frames": 4
+    },
+    "happy": {
+      "sheet": "happy.png",
+      "frames": 6
+    },
+    "sad": {
+      "sheet": "sad.png",
+      "frames": 6
+    },
+    "sleeping": {
+      "sheet": "sleeping.png",
+      "frames": 6
+    },
+    "tool_use": {
+      "sheet": "tool_use.png",
+      "frames": 6
+    },
+    "waiting_tool": {
+      "sheet": "waiting_tool.png",
+      "frames": 6
+    },
+    "needs_input": {
+      "sheet": "needs_input.png",
+      "frames": 6
+    },
+    "retrying": {
+      "sheet": "retrying.png",
+      "frames": 6
+    },
+    "peek_right": {
+      "sheet": "peek_right.png",
+      "frames": 6
+    },
+    "peek_left": {
+      "sheet": "peek_left.png",
+      "frames": 6
+    }
+  }
+}
