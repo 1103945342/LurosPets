@@ -37,6 +37,42 @@
       "previewPath": "pets/builtin.whale/preview.png"
     },
     {
+      "id": "community.astral_neko",
+      "name": "Astral Neko",
+      "version": "1.0.0",
+      "author": "Luros Community",
+      "description": "Chibi anime starry cat-girl with pastel blue-to-pink wavy hair, heterochromia eyes, and 12 animated states.",
+      "manifestPath": "pets/community.astral_neko/manifest.json",
+      "previewPath": "pets/community.astral_neko/preview.png"
+    },
+    {
+      "id": "community.claude",
+      "name": "Claude-chan",
+      "version": "1.0.0",
+      "author": "Luros Community",
+      "description": "Warm terracotta-haired Victorian anime chibi girl with amber eyes, curved ahoge, and 12 animated states.",
+      "manifestPath": "pets/community.claude/manifest.json",
+      "previewPath": "pets/community.claude/preview.png"
+    },
+    {
+      "id": "community.deepseek",
+      "name": "DeepSeek-chan",
+      "version": "1.0.0",
+      "author": "Luros Community",
+      "description": "Deep-sea blue whale maid chibi anime girl with whale-fin ears, whale tail, and 12 animated states.",
+      "manifestPath": "pets/community.deepseek/manifest.json",
+      "previewPath": "pets/community.deepseek/preview.png"
+    },
+    {
+      "id": "community.dino",
+      "name": "Baby Dino",
+      "version": "1.0.0",
+      "author": "Luros Community",
+      "description": "Adorable chubby pixel baby dinosaur with pastel scales and 12 expressive states.",
+      "manifestPath": "pets/community.dino/manifest.json",
+      "previewPath": "pets/community.dino/preview.png"
+    },
+    {
       "id": "community.slime",
       "name": "Mint Slime",
       "version": "1.0.0",
