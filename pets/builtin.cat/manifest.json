@@ -1,0 +1,61 @@
+{
+  "author" : "Luros",
+  "description" : "Luros official Tabby Cat desktop pet (32x32 pixel art, 12 states).",
+  "filter" : "nearest",
+  "fps" : 8,
+  "frameHeight" : 32,
+  "frameWidth" : 32,
+  "id" : "builtin.cat",
+  "name" : "Tabby Cat",
+  "states" : {
+    "happy" : {
+      "frames" : 6,
+      "sheet" : "happy.png"
+    },
+    "idle" : {
+      "frames" : 8,
+      "sheet" : "idle.png"
+    },
+    "needs_input" : {
+      "frames" : 6,
+      "sheet" : "needs_input.png"
+    },
+    "peek_left" : {
+      "frames" : 6,
+      "sheet" : "peek_left.png"
+    },
+    "peek_right" : {
+      "frames" : 6,
+      "sheet" : "peek_right.png"
+    },
+    "retrying" : {
+      "frames" : 6,
+      "sheet" : "retrying.png"
+    },
+    "sad" : {
+      "frames" : 6,
+      "sheet" : "sad.png"
+    },
+    "sleeping" : {
+      "frames" : 6,
+      "sheet" : "sleeping.png"
+    },
+    "thinking" : {
+      "frames" : 6,
+      "sheet" : "thinking.png"
+    },
+    "tool_use" : {
+      "frames" : 6,
+      "sheet" : "tool_use.png"
+    },
+    "typing" : {
+      "frames" : 4,
+      "sheet" : "typing.png"
+    },
+    "waiting_tool" : {
+      "frames" : 6,
+      "sheet" : "waiting_tool.png"
+    }
+  },
+  "version" : "1.0.0"
+}

@@ -1,0 +1,114 @@
+name: Validate Pet PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "pets/**"
+      - "scripts/**"
+      - "skills/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pillow
+
+      - name: Guard index.json against manual PR edits
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qx "index.json"; then
+            echo "::warning::PR touches index.json manually; maintainers may revert it since update-catalog.yml rebuilds index.json on merge."
+          fi
+
+      - name: Detect changed pets and run validation
+        id: validate
+        run: |
+          CHANGED_PETS=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED_PETS=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" \
+              | awk -F/ '$1 == "pets" && NF >= 2 { print $2 }' \
+              | sort -u | tr '\n' ' ')
+          fi
+          echo "changed_pets=${CHANGED_PETS}" >> "$GITHUB_OUTPUT"
+
+          python3 scripts/validate_pets.py --markdown-report validation-report.md
+          python3 scripts/build_catalog.py --dry-run
+
+          cat validation-report.md >> "$GITHUB_STEP_SUMMARY"
+
+          mkdir -p pr-previews
+          TARGETS="$CHANGED_PETS"
+          if [ -z "$TARGETS" ]; then
+            TARGETS=$(ls -1 pets | tr '\n' ' ')
+          fi
+          for pet_id in $TARGETS; do
+            if [ -d "pets/$pet_id" ] && [ -f "pets/$pet_id/manifest.json" ]; then
+              python3 skills/create-luros-pet/scripts/preview_sheet.py \
+                "pets/$pet_id" \
+                "pr-previews/${pet_id}-sheet.png" \
+                --gif "pr-previews/${pet_id}-idle.gif"
+            fi
+          done
+
+      - name: Upload preview contact sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pet-preview-sheets
+          path: pr-previews/
+          if-no-files-found: ignore
+
+      - name: Post validation summary on PR
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('validation-report.md')) return;
+            const report = fs.readFileSync('validation-report.md', 'utf8');
+            const marker = '<!-- lurospets-validation-report -->';
+            const changed = `${{ steps.validate.outputs.changed_pets }}`.trim();
+            const header = changed
+              ? `${marker}\n**Changed pets:** ${changed.split(/\s+/).map(p => `\`${p}\``).join(', ')}\n\n`
+              : `${marker}\n`;
+            const body = `${header}${report}\n_Preview contact sheets & idle GIFs are attached in workflow artifacts._`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }

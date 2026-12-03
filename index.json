@@ -1,0 +1,49 @@
+{
+  "pets": [
+    {
+      "id": "builtin.cat",
+      "name": "Tabby Cat",
+      "version": "1.0.0",
+      "author": "Luros",
+      "description": "Luros official Tabby Cat desktop pet (32x32 pixel art, 12 states).",
+      "manifestPath": "pets/builtin.cat/manifest.json",
+      "previewPath": "pets/builtin.cat/preview.png"
+    },
+    {
+      "id": "builtin.girl",
+      "name": "Starlight Girl",
+      "version": "1.0.0",
+      "author": "Luros",
+      "description": "Luros official Starlight Girl desktop pet (32x32 pixel art, 12 states).",
+      "manifestPath": "pets/builtin.girl/manifest.json",
+      "previewPath": "pets/builtin.girl/preview.png"
+    },
+    {
+      "id": "builtin.pony",
+      "name": "Rainbow Pony",
+      "version": "1.0.0",
+      "author": "Luros",
+      "description": "Luros official Rainbow Pony desktop pet (32x32 pixel art, 12 states).",
+      "manifestPath": "pets/builtin.pony/manifest.json",
+      "previewPath": "pets/builtin.pony/preview.png"
+    },
+    {
+      "id": "builtin.whale",
+      "name": "Blue Whale",
+      "version": "1.0.0",
+      "author": "Luros",
+      "description": "Luros official Blue Whale desktop pet (32x32 pixel art, 12 states).",
+      "manifestPath": "pets/builtin.whale/manifest.json",
+      "previewPath": "pets/builtin.whale/preview.png"
+    },
+    {
+      "id": "community.slime",
+      "name": "Mint Slime",
+      "version": "1.0.0",
+      "author": "Luros Community",
+      "description": "Bouncy mint sprout slime sample pack demonstrating custom 12-state Luros pets.",
+      "manifestPath": "pets/community.slime/manifest.json",
+      "previewPath": "pets/community.slime/preview.png"
+    }
+  ]
+}
