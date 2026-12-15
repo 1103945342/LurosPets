@@ -16,7 +16,7 @@
     "zh-Hans": "DeepSeek 酱",
     "zh-Hant": "DeepSeek 醬"
   },
-  "version": "1.0.1",
+  "version": "1.0.3",
   "author": "Luros Community",
   "description": "Deep-sea blue whale maid chibi anime girl with whale-fin ears, whale tail, and 12 animated states.",
   "localizedDescriptions": {
@@ -81,11 +81,11 @@
     },
     "peek_right": {
       "sheet": "peek_right.png",
-      "frames": 6
+      "frames": 24
     },
     "peek_left": {
       "sheet": "peek_left.png",
-      "frames": 6
+      "frames": 24
     }
   }
 }
