@@ -16,7 +16,7 @@
     "zh-Hans": "Claude 酱",
     "zh-Hant": "Claude 醬"
   },
-  "version": "1.0.1",
+  "version": "1.0.3",
   "author": "Luros Community",
   "description": "Warm terracotta-haired Victorian anime chibi girl with amber eyes, curved ahoge, and 12 animated states.",
   "localizedDescriptions": {
@@ -81,11 +81,11 @@
     },
     "peek_right": {
       "sheet": "peek_right.png",
-      "frames": 6
+      "frames": 24
     },
     "peek_left": {
       "sheet": "peek_left.png",
-      "frames": 6
+      "frames": 24
     }
   }
 }
